@@ -1,10 +1,13 @@
 /**
  * Stake web-sdk — Asset Loader Manifest
- * Stub file for ForgeRaven injection testing.
+ * Test stub for ForgeRaven injection testing.
  *
- * This mirrors the real apps/lines/src/game/assets.ts structure from
- * StakeEngine/web-sdk. The [FORGERAVEN:ASSETS:*] sentinel block will be
- * injected by inject-assets.js.
+ * Mirrors the structure of the real apps/lines/src/game/assets.ts from
+ * StakeEngine/web-sdk. Contains existing non-symbol assets.
+ *
+ * Run `npm run inject:test` to inject symbol entries into this file.
+ * The injector will insert a [FORGERAVEN:ASSETS:START/END] sentinel block
+ * before the closing `} as const;`.
  */
 export default {
 	loader: {
@@ -33,46 +36,4 @@ export default {
 		src: new URL('../../assets/audio/sounds.json', import.meta.url).href,
 		preload: true,
 	},
-	// [FORGERAVEN:ASSETS:START]
-	W: {
-		type: 'sprite' as const,
-		src: new URL('../../assets/sprites/symbols/wild.webp', import.meta.url).href,
-	},
-	S: {
-		type: 'sprite' as const,
-		src: new URL('../../assets/sprites/symbols/scatter.webp', import.meta.url).href,
-	},
-	H1: {
-		type: 'sprite' as const,
-		src: new URL('../../assets/sprites/symbols/high1.webp', import.meta.url).href,
-	},
-	H2: {
-		type: 'sprite' as const,
-		src: new URL('../../assets/sprites/symbols/high2.webp', import.meta.url).href,
-	},
-	H3: {
-		type: 'sprite' as const,
-		src: new URL('../../assets/sprites/symbols/high3.webp', import.meta.url).href,
-	},
-	H4: {
-		type: 'sprite' as const,
-		src: new URL('../../assets/sprites/symbols/high4.webp', import.meta.url).href,
-	},
-	L1: {
-		type: 'sprite' as const,
-		src: new URL('../../assets/sprites/symbols/low1.webp', import.meta.url).href,
-	},
-	L2: {
-		type: 'sprite' as const,
-		src: new URL('../../assets/sprites/symbols/low2.webp', import.meta.url).href,
-	},
-	L3: {
-		type: 'sprite' as const,
-		src: new URL('../../assets/sprites/symbols/low3.webp', import.meta.url).href,
-	},
-	L4: {
-		type: 'sprite' as const,
-		src: new URL('../../assets/sprites/symbols/low4.webp', import.meta.url).href,
-	},
-	// [FORGERAVEN:ASSETS:END]
 } as const;

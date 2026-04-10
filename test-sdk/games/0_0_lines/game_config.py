@@ -1,9 +1,11 @@
 """Game-specific configuration file, inherits from src/config/config.py
-Stub file for ForgeRaven injection testing.
+Test stub for ForgeRaven injection testing.
 
-Mirrors the real games/0_0_lines/game_config.py structure from
-StakeEngine/math-sdk. The [FORGERAVEN:SYMBOLS:*] sentinel block will be
-injected/replaced by inject-assets.js.
+Mirrors the structure of the real games/0_0_lines/game_config.py from
+StakeEngine/math-sdk. Contains a baseline paytable matching the reference game.
+
+Run `npm run inject:test` to replace self.paytable and self.special_symbols
+with values derived from the scanned WebP symbol set.
 """
 
 import os
@@ -35,30 +37,30 @@ class GameConfig(Config):
         self.num_reels = 5
         self.num_rows = [3] * self.num_reels
 
-        # Board and Symbol Properties — injected by ForgeRaven
+        # Paytable and special symbols — replaced by ForgeRaven inject-assets.js
         self.paytable = {
+            (5, "W"):  50, (4, "W"):  20, (3, "W"):  10,
             (5, "H1"): 50, (4, "H1"): 20, (3, "H1"): 10,
-            (5, "H2"): 20, (4, "H2"): 15, (3, "H2"): 5,
-            (5, "H3"): 15, (4, "H3"): 10, (3, "H3"): 3,
-            (5, "H4"): 10, (4, "H4"): 8, (3, "H4"): 2,
-            (5, "L1"): 5, (4, "L1"): 4, (3, "L1"): 1,
-            (5, "L2"): 4, (4, "L2"): 3, (3, "L2"): 0.7,
-            (5, "L3"): 3, (4, "L3"): 2, (3, "L3"): 0.5,
-            (5, "L4"): 2, (4, "L4"): 1, (3, "L4"): 0.3,
-
+            (5, "H2"): 15, (4, "H2"): 5,  (3, "H2"): 3,
+            (5, "H3"): 10, (4, "H3"): 3,  (3, "H3"): 2,
+            (5, "H4"): 8,  (4, "H4"): 2,  (3, "H4"): 1,
+            (5, "L1"): 5,  (4, "L1"): 1,  (3, "L1"): 0.5,
+            (5, "L2"): 3,  (4, "L2"): 0.7,(3, "L2"): 0.3,
+            (5, "L3"): 3,  (4, "L3"): 0.7,(3, "L3"): 0.3,
+            (5, "L4"): 2,  (4, "L4"): 0.5,(3, "L4"): 0.2,
         }
         self.special_symbols = {"wild": ["W"], "scatter": ["S"], "multiplier": ["W"]}
 
         self.paylines = {
-            1: [0, 0, 0, 0, 0],
-            2: [1, 1, 1, 1, 1],
-            3: [2, 2, 2, 2, 2],
-            4: [0, 1, 2, 1, 0],
-            5: [2, 1, 0, 1, 2],
-            6: [0, 0, 1, 2, 2],
-            7: [2, 2, 1, 0, 0],
-            8: [1, 0, 1, 2, 1],
-            9: [1, 2, 1, 0, 1],
+            1:  [0, 0, 0, 0, 0],
+            2:  [1, 1, 1, 1, 1],
+            3:  [2, 2, 2, 2, 2],
+            4:  [0, 1, 2, 1, 0],
+            5:  [2, 1, 0, 1, 2],
+            6:  [0, 0, 1, 2, 2],
+            7:  [2, 2, 1, 0, 0],
+            8:  [1, 0, 1, 2, 1],
+            9:  [1, 2, 1, 0, 1],
             10: [0, 1, 1, 1, 2],
             11: [2, 1, 1, 1, 0],
             12: [0, 1, 0, 1, 2],
