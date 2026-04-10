@@ -1,0 +1,8 @@
+# Dependencies
+node_modules/
+
+# Backup files created by inject-assets.js
+*.bak.*
+
+# Injection manifest (environment-specific)
+test-sdk/injection-manifest.json

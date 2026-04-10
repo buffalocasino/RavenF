@@ -1,0 +1,118 @@
+"""Game-specific configuration file, inherits from src/config/config.py
+Stub file for ForgeRaven injection testing.
+
+Mirrors the real games/0_0_lines/game_config.py structure from
+StakeEngine/math-sdk. The [FORGERAVEN:SYMBOLS:*] sentinel block will be
+injected/replaced by inject-assets.js.
+"""
+
+import os
+from src.config.config import Config
+from src.config.distributions import Distribution
+from src.config.betmode import BetMode
+
+
+class GameConfig(Config):
+
+    _instance = None
+
+    def __new__(cls):
+        if cls._instance is None:
+            cls._instance = super().__new__(cls)
+        return cls._instance
+
+    def __init__(self):
+        super().__init__()
+        self.game_id = "0_0_lines"
+        self.provider_number = 0
+        self.working_name = "Sample Lines Game"
+        self.wincap = 5000.0
+        self.win_type = "lines"
+        self.rtp = 0.9700
+        self.construct_paths()
+
+        # Game Dimensions
+        self.num_reels = 5
+        self.num_rows = [3] * self.num_reels
+
+        # Board and Symbol Properties — injected by ForgeRaven
+        self.paytable = {
+            (5, "H1"): 50, (4, "H1"): 20, (3, "H1"): 10,
+            (5, "H2"): 20, (4, "H2"): 15, (3, "H2"): 5,
+            (5, "H3"): 15, (4, "H3"): 10, (3, "H3"): 3,
+            (5, "H4"): 10, (4, "H4"): 8, (3, "H4"): 2,
+            (5, "L1"): 5, (4, "L1"): 4, (3, "L1"): 1,
+            (5, "L2"): 4, (4, "L2"): 3, (3, "L2"): 0.7,
+            (5, "L3"): 3, (4, "L3"): 2, (3, "L3"): 0.5,
+            (5, "L4"): 2, (4, "L4"): 1, (3, "L4"): 0.3,
+
+        }
+        self.special_symbols = {"wild": ["W"], "scatter": ["S"], "multiplier": ["W"]}
+
+        self.paylines = {
+            1: [0, 0, 0, 0, 0],
+            2: [1, 1, 1, 1, 1],
+            3: [2, 2, 2, 2, 2],
+            4: [0, 1, 2, 1, 0],
+            5: [2, 1, 0, 1, 2],
+            6: [0, 0, 1, 2, 2],
+            7: [2, 2, 1, 0, 0],
+            8: [1, 0, 1, 2, 1],
+            9: [1, 2, 1, 0, 1],
+            10: [0, 1, 1, 1, 2],
+            11: [2, 1, 1, 1, 0],
+            12: [0, 1, 0, 1, 2],
+            13: [2, 1, 2, 1, 0],
+            14: [1, 1, 0, 1, 1],
+            15: [1, 1, 2, 1, 1],
+            16: [0, 2, 1, 0, 2],
+            17: [2, 0, 1, 2, 0],
+            18: [0, 0, 2, 0, 0],
+            19: [2, 2, 0, 2, 2],
+            20: [1, 0, 0, 0, 1],
+        }
+
+        self.include_padding = True
+
+        self.freespin_triggers = {
+            self.basegame_type: {3: 8, 4: 12, 5: 15},
+            self.freegame_type: {2: 3, 3: 5, 4: 8, 5: 12},
+        }
+
+        # Reels
+        reels = {"BR0": "BR0.csv", "FR0": "FR0.csv"}
+        self.reels = {}
+        for r, f in reels.items():
+            self.reels[r] = self.read_reels_csv(os.path.join(self.reels_path, f))
+
+        basegame_condition = {
+            "reel_weights": {self.basegame_type: {"BR0": 1}},
+            "mult_values": {self.basegame_type: {1: 1}},
+            "force_wincap": False,
+            "force_freegame": False,
+        }
+
+        freegame_condition = {
+            "reel_weights": {
+                self.basegame_type: {"BR0": 1},
+                self.freegame_type: {"FR0": 1},
+            },
+            "force_wincap": False,
+            "force_freegame": True,
+        }
+
+        self.bet_modes = [
+            BetMode(
+                name="base",
+                cost=1.0,
+                rtp=self.rtp,
+                max_win=self.wincap,
+                auto_close_disabled=False,
+                is_feature=True,
+                is_buybonus=False,
+                distributions=[
+                    Distribution(criteria="freegame", quota=0.1, conditions=freegame_condition),
+                    Distribution(criteria="basegame", quota=0.9, conditions=basegame_condition),
+                ],
+            ),
+        ]

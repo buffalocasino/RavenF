@@ -1,0 +1,18 @@
+{
+  "name": "forgeraven-injector",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "ForgeRaven — Automated asset injection pipeline for the Stake Engine SDK",
+  "scripts": {
+    "inject": "node scripts/inject-assets.js",
+    "inject:dry": "node scripts/inject-assets.js --dry-run",
+    "inject:test": "node scripts/inject-assets.js --symbols-dir ./test-symbols --sdk-root ./test-sdk",
+    "inject:test:dry": "node scripts/inject-assets.js --symbols-dir ./test-symbols --sdk-root ./test-sdk --dry-run"
+  },
+  "dependencies": {
+    "commander": "^12.1.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
