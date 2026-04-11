@@ -23,13 +23,15 @@ import { extname, basename } from 'path';
 /**
  * Default paytable values sourced from the Stake 0_0_lines reference game.
  * Values are bet-multipliers per match count.
- * null = symbol pays via special mechanics (wild substitution / scatter trigger).
+ *
+ * Wild (W) appears in self.paytable in the Stake reference game — it pays line
+ * wins AND substitutes. Scatter (S) also pays lines when 3+ appear anywhere.
  *
  * @type {Record<string, { id: string, type: string, stakeId: number, defaultPaytable: Record<number,number>|null }>}
  */
 const STAKE_SYMBOL_REGISTRY = {
-  wild:    { id: 'W',  type: 'wild',     stakeId: 0,  defaultPaytable: null },
-  scatter: { id: 'S',  type: 'scatter',  stakeId: 1,  defaultPaytable: null },
+  wild:    { id: 'W',  type: 'wild',     stakeId: 0,  defaultPaytable: { 3: 10,  4: 20,  5: 50  } },
+  scatter: { id: 'S',  type: 'scatter',  stakeId: 1,  defaultPaytable: { 3: 2,   4: 10,  5: 50  } },
   high1:   { id: 'H1', type: 'standard', stakeId: 2,  defaultPaytable: { 3: 10,  4: 20,  5: 50  } },
   high2:   { id: 'H2', type: 'standard', stakeId: 3,  defaultPaytable: { 3: 5,   4: 15,  5: 20  } },
   high3:   { id: 'H3', type: 'standard', stakeId: 4,  defaultPaytable: { 3: 3,   4: 10,  5: 15  } },

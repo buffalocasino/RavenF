@@ -36,15 +36,18 @@ function fmtPyNum(n) {
 }
 
 /**
- * Builds the paytable dict entries (standard symbols only — wild/scatter excluded).
+ * Builds the paytable dict entries for all symbols that have a paytable.
+ * This includes wild (W) and scatter (S) — both appear in self.paytable in
+ * the Stake 0_0_lines reference game alongside H1–H4 and L1–L5.
  *
  * Produces one line per symbol, all three match counts in a row:
+ *   (5, "W"):  50, (4, "W"):  20, (3, "W"):  10,
  *   (5, "H1"): 50, (4, "H1"): 20, (3, "H1"): 10,
  */
 function buildPaytableEntries(symbols) {
   const lines = [];
   for (const sym of symbols) {
-    if (!sym.paytable || sym.type === 'wild' || sym.type === 'scatter') continue;
+    if (!sym.paytable) continue;
     const { 3: three, 4: four, 5: five } = sym.paytable;
     lines.push(
       `${INDENT}    (5, "${sym.id}"): ${fmtPyNum(five)},` +
